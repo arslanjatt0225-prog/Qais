@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-deep: #071426;
+  --color-blue-dark: #0B1F38;
+  --color-blue-electric: #168BFF;
+  --color-cyan-glow: #00E5FF;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #040B16;
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-surface {
+  background: linear-gradient(
+    145deg,
+    rgba(16, 40, 72, 0.62) 0%,
+    rgba(10, 27, 50, 0.52) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(0, 229, 255, 0.16);
+  box-shadow:
+    0 20px 50px rgba(3, 10, 22, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-surface-strong {
+  background: linear-gradient(
+    155deg,
+    rgba(11, 31, 56, 0.88) 0%,
+    rgba(7, 20, 38, 0.94) 100%
+  );
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(0, 229, 255, 0.24);
+  box-shadow:
+    0 24px 64px rgba(0, 8, 20, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.grid-dots {
+  background-image: radial-gradient(rgba(0, 229, 255, 0.16) 1.25px, transparent 1.25px);
+  background-size: 40px 40px;
+}
+
+.grid-lines {
+  background-image:
+    linear-gradient(to right, rgba(22, 139, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 139, 255, 0.06) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.glow-orb-cyan {
+  box-shadow:
+    0 0 40px rgba(0, 229, 255, 0.45),
+    0 0 100px rgba(22, 139, 255, 0.35),
+    inset 0 0 28px rgba(255, 255, 255, 0.55);
+}
+
+.glow-text-cyan {
+  text-shadow: 0 0 36px rgba(0, 229, 255, 0.32);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes floatParticle {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(var(--dx, 18px), var(--dy, -120px), 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes beamShimmer {
+  0%, 100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.68;
+  }
+}
+
+@keyframes dashFlow {
+  0% {
+    stroke-dashoffset: 64;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes ledFlickerSoft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  12% { opacity: 0.82; transform: scale(0.99); }
+  18% { opacity: 1; transform: scale(1.01); }
+  36% { opacity: 0.78; transform: scale(0.985); }
+  44% { opacity: 1; transform: scale(1.015); }
+  66% { opacity: 0.86; transform: scale(0.995); }
+  74% { opacity: 1; transform: scale(1.01); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-beam-shimmer {
+  animation: beamShimmer 4.5s ease-in-out infinite;
+}
+
+.animate-dash-flow {
+  animation: dashFlow 2.2s linear infinite;
+}
+
+.animate-led-soft {
+  animation: ledFlickerSoft 1.8s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 3s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-pulse-ring-delayed {
+  animation: pulseRing 3s cubic-bezier(0.16, 1, 0.3, 1) 1.5s infinite;
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-beam-shimmer,
+  .animate-dash-flow,
+  .animate-led-soft,
+  .animate-pulse-ring,
+  .animate-pulse-ring-delayed,
+  .animate-scan-sweep {
+    animation: none !important;
+  }
+}
