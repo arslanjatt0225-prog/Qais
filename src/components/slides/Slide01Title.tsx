@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, useTransform } from 'framer-motion';
-import { Laptop, Smartphone, Tablet, Lightbulb } from 'lucide-react';
+import { Laptop, Smartphone, Tablet, Lightbulb, Users } from 'lucide-react';
 import { AmbientBackdrop } from '../AmbientBackdrop';
 import { Tilt3DCard } from '../Tilt3DCard';
 import { InteractiveOrb } from '../InteractiveOrb';
@@ -166,31 +166,68 @@ export function Slide01Title() {
             </span>
           </motion.h1>
 
+          {/* Slightly tighten subtitle spacing for balanced vertical framing */}
           <motion.p
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-8 text-[36px] font-medium tracking-[-0.01em] text-[#7BD4FF]"
+            className="mt-6 text-[36px] font-medium tracking-[-0.01em] text-[#7BD4FF]"
           >
             {SLIDE_1.subtitle}
           </motion.p>
 
-          {/* Presenter Glass Card */}
+          {/* Group Members Glass Card */}
           <Tilt3DCard
-            maxTilt={5.5}
-            hoverScale={1.022}
+            maxTilt={4.5}
+            hoverScale={1.016}
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="glass-surface mt-16 max-w-[680px] overflow-hidden rounded-[22px] px-10 py-7"
+            transition={{ duration: 0.65, delay: 0.48, ease: [0.16, 1, 0.3, 1] }}
+            className="glass-surface-strong mt-12 max-w-[850px] overflow-hidden rounded-[24px] px-9 py-8"
           >
             <div className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-[#00E5FF]/10 to-transparent animate-scan-sweep" />
-            <div className="relative z-10 text-[28px] leading-snug">
-              <span className="font-semibold text-[#4FC3FF]">{SLIDE_1.presentedByLabel}</span>{' '}
-              <span className="font-bold text-white">{SLIDE_1.presenterName}</span>
+
+            {/* Header */}
+            <div className="relative z-10 mb-5 flex items-center gap-3.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#00E5FF]/45 bg-[#00E5FF]/14 text-[#00E5FF] shadow-[0_0_16px_rgba(0,229,255,0.28)]">
+                <Users className="h-5 w-5" strokeWidth={2.2} />
+              </div>
+              <span className="font-mono-tabular text-[20px] font-bold tracking-[0.24em] text-[#00E5FF]">
+                {SLIDE_1.groupMembersTitle}
+              </span>
+              <span className="h-px flex-1 bg-gradient-to-r from-[#00E5FF]/45 to-transparent" />
             </div>
-            <div className="relative z-10 mt-2 font-mono-tabular text-[22px] text-[#9AC0E5]">
-              {SLIDE_1.meta}
+
+            {/* Balanced 2x2 Group Members Grid */}
+            <div className="relative z-10 grid grid-cols-2 gap-4">
+              {SLIDE_1.groupMembers.map((name, idx) => (
+                <motion.div
+                  key={name}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: 0.6 + idx * 0.08,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  whileHover={{ y: -2, transition: { duration: 0.18 } }}
+                  className="group flex items-center gap-3.5 rounded-[16px] border border-[#00E5FF]/22 bg-[#071426]/65 px-4 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_22px_rgba(0,0,0,0.28)] transition-all duration-300 hover:border-[#00E5FF]/60 hover:bg-[#0D2545]/80 hover:shadow-[0_10px_28px_rgba(0,229,255,0.18)]"
+                >
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#00E5FF]/35 bg-gradient-to-b from-[#168BFF]/35 to-[#00E5FF]/15 font-mono-tabular text-[15px] font-bold text-[#6CEBFF] transition-colors group-hover:border-[#00E5FF] group-hover:text-white">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span className="font-display text-[26px] font-bold tracking-[-0.01em] text-white drop-shadow-[0_2px_10px_rgba(0,229,255,0.18)] whitespace-nowrap">
+                    {name}
+                  </span>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Metadata Footer: ICT LAB / SAI | 2026 */}
+            <div className="relative z-10 mt-6 flex items-center justify-between border-t border-white/12 pt-5">
+              <span className="font-mono-tabular text-[22px] font-semibold tracking-[0.06em] text-[#B8EAFF]">
+                {SLIDE_1.meta}
+              </span>
             </div>
           </Tilt3DCard>
         </div>

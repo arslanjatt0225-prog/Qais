@@ -255,30 +255,65 @@ async function createPresentation() {
       color: C.lightBlue,
     });
 
-    // Presenter glass box
-    addGlassCard(s, { x: 0.85, y: 5.02, w: 5.2, h: 1.25, radius: 0.16 });
-    s.addText(
-      [
-        { text: `${SLIDE_1.presentedByLabel} `, options: { color: C.lightBlue, bold: true } },
-        { text: SLIDE_1.presenterName, options: { color: C.white, bold: true } },
-      ],
-      {
-        x: 1.15,
-        y: 5.2,
-        w: 4.6,
-        h: 0.45,
-        fontFace: FONT_HEAD,
-        fontSize: 18,
-      }
-    );
+    // Group Members glass box (2×2 balanced layout)
+    addGlassCard(s, { x: 0.85, y: 4.78, w: 6.2, h: 1.98, radius: 0.16, fill: '0E2C52', border: C.cyan });
+    s.addText(SLIDE_1.groupMembersTitle, {
+      x: 1.15,
+      y: 4.94,
+      w: 5.6,
+      h: 0.3,
+      fontFace: FONT_MONO,
+      fontSize: 11.5,
+      bold: true,
+      color: C.cyan,
+      charSpacing: 2.2,
+    });
+
+    SLIDE_1.groupMembers.forEach((member, idx) => {
+      const col = idx % 2;
+      const row = Math.floor(idx / 2);
+      const cellX = 1.15 + col * 2.86;
+      const cellY = 5.32 + row * 0.46;
+      s.addShape('roundRect', {
+        x: cellX,
+        y: cellY,
+        w: 2.72,
+        h: 0.38,
+        rectRadius: 0.08,
+        fill: { color: '071426', transparency: 18 },
+        line: { color: C.cyan, width: 0.75, transparency: 55 },
+      });
+      s.addText(
+        [
+          { text: `${String(idx + 1).padStart(2, '0')}  `, options: { color: C.cyan, bold: true, fontFace: FONT_MONO, fontSize: 10.5 } },
+          { text: member, options: { color: C.white, bold: true, fontFace: FONT_HEAD, fontSize: 13.5 } },
+        ],
+        {
+          x: cellX + 0.14,
+          y: cellY + 0.02,
+          w: 2.48,
+          h: 0.34,
+          valign: 'middle',
+        }
+      );
+    });
+
+    s.addShape('line', {
+      x: 1.15,
+      y: 6.26,
+      w: 5.6,
+      h: 0,
+      line: { color: C.white, width: 0.6, transparency: 82 },
+    });
     s.addText(SLIDE_1.meta, {
       x: 1.15,
-      y: 5.66,
-      w: 4.6,
-      h: 0.36,
+      y: 6.32,
+      w: 5.6,
+      h: 0.34,
       fontFace: FONT_MONO,
-      fontSize: 13,
-      color: C.muted,
+      fontSize: 12.5,
+      bold: true,
+      color: C.lightBlue,
     });
   }
 

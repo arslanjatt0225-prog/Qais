@@ -24,9 +24,14 @@ export const SLIDE_1 = {
   titleLine1: 'Li-Fi Internet',
   titleLine2: 'Technology',
   subtitle: 'Light Fidelity: Wireless Internet Through Light',
-  presentedByLabel: 'Presented by:',
-  presenterName: 'Muhammad Qais',
-  meta: 'Course / Department  |  2026',
+  groupMembersTitle: 'GROUP MEMBERS',
+  groupMembers: [
+    'Muhammad Qais',
+    'Muhammad Haseeb',
+    'Abdul Rehman',
+    'Shahzain',
+  ],
+  meta: 'ICT LAB / SAI  |  2026',
 };
 
 export const SLIDE_2 = {
